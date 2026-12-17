@@ -1,33 +1,48 @@
-import React from "react";
+import type { HTMLAttributes, ReactNode } from 'react'
 
-type BadgeVariant =
-  "default" | "secondary" | "outline" | "destructive" | "success";
+import { cn } from '@/lib/cn'
 
-// Made children optional to fix "missing children" TS error during JSX parsing.
-interface BadgeProps {
-  children?: React.ReactNode;
-  variant?: BadgeVariant;
-  className?: string;
+export type BadgeVariant =
+  | 'default'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info'
+  | 'neutral'
+
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  children: ReactNode
+  variant?: BadgeVariant
 }
 
-export function Badge({
-  children,
-  variant = "default",
-  className = "",
-}: BadgeProps) {
-  const variants = {
-    default: "bg-indigo-600 text-white border-transparent",
-    secondary: "bg-gray-100 text-gray-800 border-transparent",
-    outline: "bg-transparent text-gray-600 border-gray-200",
-    destructive: "bg-red-100 text-red-700 border-transparent",
-    success: "bg-emerald-100 text-emerald-700 border-transparent",
-  };
+const variants: Record<BadgeVariant, string> = {
+  default: 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-950 dark:text-blue-300',
+  success:
+    'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950 dark:text-emerald-300',
+  warning:
+    'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-950 dark:text-amber-300',
+  danger: 'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-950 dark:text-red-300',
+  info: 'bg-cyan-50 text-cyan-700 ring-cyan-600/20 dark:bg-cyan-950 dark:text-cyan-300',
+  neutral:
+    'bg-slate-100 text-slate-700 ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300',
+}
 
+export function Badge({ children, className, variant = 'default', ...props }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${variants[variant]} ${className}`}
+      className={cn(
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+        variants[variant],
+        className,
+      )}
+      {...props}
     >
       {children}
     </span>
-  );
+  )
 }
+
+/*
+Example:
+<Badge variant="success">Active</Badge>
+*/

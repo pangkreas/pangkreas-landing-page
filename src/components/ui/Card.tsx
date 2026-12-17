@@ -1,52 +1,71 @@
-import React from "react";
+import type { HTMLAttributes, ReactNode } from 'react'
 
-// Added explicit interfaces with key support to satisfy strict TS checks on component lists.
-export interface CardProps {
-  children?: React.ReactNode;
-  className?: string;
-  key?: React.Key;
+import { cn } from '@/lib/cn'
+
+export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
-export function Card({ children, className = "" }: CardProps) {
+export interface CardSectionProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
+}
+
+export function Card({ children, className, ...props }: CardProps) {
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden ${className}`}
+      className={cn(
+        'rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50',
+        className,
+      )}
+      {...props}
     >
       {children}
     </div>
-  );
+  )
 }
 
-export function CardHeader({ children, className = "" }: CardProps) {
+export function CardHeader({ children, className, ...props }: CardSectionProps) {
   return (
-    <div className={`p-6 border-b border-gray-100 ${className}`}>
+    <div className={cn('grid gap-1.5 p-5 sm:p-6', className)} {...props}>
       {children}
     </div>
-  );
+  )
 }
 
-export function CardTitle({ children, className = "" }: CardProps) {
+export function CardTitle({ children, className, ...props }: CardSectionProps) {
   return (
-    <h3 className={`text-lg font-semibold text-gray-900 ${className}`}>
-      {children}
-    </h3>
-  );
-}
-
-export function CardDescription({ children, className = "" }: CardProps) {
-  return (
-    <p className={`text-sm text-gray-500 mt-1 ${className}`}>{children}</p>
-  );
-}
-
-export function CardContent({ children, className = "" }: CardProps) {
-  return <div className={`p-6 ${className}`}>{children}</div>;
-}
-
-export function CardFooter({ children, className = "" }: CardProps) {
-  return (
-    <div className={`p-6 border-t border-gray-100 bg-gray-50/50 ${className}`}>
+    <div
+      className={cn('text-lg font-semibold leading-none tracking-normal', className)}
+      {...props}
+    >
       {children}
     </div>
-  );
+  )
 }
+
+export function CardContent({ children, className, ...props }: CardSectionProps) {
+  return (
+    <div className={cn('p-5 pt-0 sm:p-6 sm:pt-0', className)} {...props}>
+      {children}
+    </div>
+  )
+}
+
+export function CardFooter({ children, className, ...props }: CardSectionProps) {
+  return (
+    <div
+      className={cn('flex items-center gap-3 p-5 pt-0 sm:p-6 sm:pt-0', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+}
+
+/*
+Example:
+<Card>
+  <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
+  <CardContent>$12,400</CardContent>
+</Card>
+*/

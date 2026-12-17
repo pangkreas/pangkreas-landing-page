@@ -1,51 +1,75 @@
-import React from "react";
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
-type ButtonVariant = "primary" | "outline" | "ghost" | "link" | "destructive";
+import { cn } from '@/lib/cn'
 
-// Added explicit properties to resolve TypeScript destructuring and assignment errors.
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children?: React.ReactNode;
-  variant?: ButtonVariant;
-  className?: string;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  type?: "button" | "submit" | "reset";
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+export type ButtonSize = 'sm' | 'md' | 'lg'
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children?: ReactNode
+  variant?: ButtonVariant
+  size?: ButtonSize
+  isLoading?: boolean
 }
 
-/**
- * Professional UI Button component.
- * Features consistent spacing, focus states, and multiple visual variants.
- */
-export function Button({
-  children,
-  onClick,
-  className = "",
-  type = "button",
-  variant = "primary",
-  ...props
-}: ButtonProps) {
-  const baseStyles =
-    "inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm text-sm";
+const variants: Record<ButtonVariant, string> = {
+  primary: 'bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500',
+  secondary:
+    'bg-slate-100 text-slate-900 hover:bg-slate-200 focus-visible:ring-slate-400 dark:bg-slate-800 dark:text-slate-50 dark:hover:bg-slate-700',
+  outline:
+    'border border-slate-300 bg-transparent text-slate-900 hover:bg-slate-100 focus-visible:ring-slate-400 dark:border-slate-700 dark:text-slate-50 dark:hover:bg-slate-800',
+  ghost:
+    'bg-transparent text-slate-900 hover:bg-slate-100 focus-visible:ring-slate-400 dark:text-slate-50 dark:hover:bg-slate-800',
+  danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500',
+}
 
-  const variants = {
-    primary:
-      "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500 active:bg-indigo-800",
-    outline:
-      "bg-transparent border border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-gray-400 active:bg-gray-100 shadow-none",
-    ghost:
-      "bg-transparent text-gray-600 hover:bg-gray-100 hover:text-gray-900 shadow-none",
-    destructive:
-      "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 active:bg-red-800",
-    link: "bg-transparent text-indigo-600 hover:underline shadow-none px-0 py-0",
-  };
+const sizes: Record<ButtonSize, string> = {
+  sm: 'h-9 px-3 text-sm',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-11 px-5 text-base',
+}
 
-  return (
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      children,
+      className,
+      disabled,
+      isLoading = false,
+      size = 'md',
+      type = 'button',
+      variant = 'primary',
+      ...props
+    },
+    ref,
+  ) => (
     <button
+      ref={ref}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+        'disabled:pointer-events-none disabled:opacity-60',
+        sizes[size],
+        variants[variant],
+        className,
+      )}
+      disabled={disabled || isLoading}
       type={type}
-      onClick={onClick}
-      className={`${baseStyles} ${variants[variant]} ${className}`}
       {...props}
     >
+      {isLoading ? (
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+      ) : null}
       {children}
     </button>
-  );
-}
+  ),
+)
+
+Button.displayName = 'Button'
+
+/*
+Example:
+<Button variant="primary" isLoading={isSubmitting}>
+  Save changes
+</Button>
+*/
