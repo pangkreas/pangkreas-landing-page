@@ -1,101 +1,87 @@
-import React, { useState, useRef, useEffect } from "react";
+import { forwardRef, useId, type SelectHTMLAttributes } from 'react'
 
-interface Option {
-  value: string;
-  label: string;
+import { cn } from '@/lib/cn'
+
+export type SelectOption = {
+  label: string
+  value: string
+  disabled?: boolean
 }
 
-interface SelectProps {
-  options: Option[];
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  label?: string;
-  className?: string;
+export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  label?: string
+  error?: string
+  helperText?: string
+  options: SelectOption[]
+  placeholder?: string
 }
 
-/**
- * Accessible custom Select component.
- */
-export function Select({
-  options,
-  value,
-  onChange,
-  placeholder = "Select an option",
-  label,
-  className,
-}: SelectProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(
+  (
+    { className, error, helperText, id, label, options, placeholder, ...props },
+    ref,
+  ) => {
+    const generatedId = useId()
+    const selectId = id ?? props.name ?? generatedId
+    const messageId = `${selectId}-message`
+    const message = error ?? helperText
 
-  const selectedOption = options.find((o) => o.value === value);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  return (
-    <div
-      className={`flex flex-col gap-1 w-full ${className ?? ""}`}
-      ref={containerRef}
-    >
-      {label && (
-        <label className="text-sm font-medium text-gray-700">{label}</label>
-      )}
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex h-10 w-full items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        >
-          <span className={!selectedOption ? "text-gray-400" : ""}>
-            {selectedOption ? selectedOption.label : placeholder}
-          </span>
-          <svg
-            className="h-4 w-4 opacity-50"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+    return (
+      <div className="grid w-full gap-1.5">
+        {label ? (
+          <label
+            className="text-sm font-medium text-slate-700 dark:text-slate-200"
+            htmlFor={selectId}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </button>
-
-        {isOpen && (
-          <div className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white p-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-            {options.map((option) => (
-              <div
-                key={option.value}
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-                className={`relative cursor-default select-none rounded-sm py-2 pl-3 pr-9 transition-colors hover:bg-indigo-600 hover:text-white ${
-                  value === option.value
-                    ? "bg-indigo-50 text-indigo-900 font-semibold"
-                    : "text-gray-900"
-                }`}
-              >
-                {option.label}
-              </div>
-            ))}
-          </div>
-        )}
+            {label}
+          </label>
+        ) : null}
+        <select
+          ref={ref}
+          aria-describedby={message ? messageId : undefined}
+          aria-invalid={error ? true : undefined}
+          id={selectId}
+          className={cn(
+            'h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-colors',
+            'focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
+            'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-70',
+            'dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50',
+            error && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+            className,
+          )}
+          {...props}
+        >
+          {placeholder ? (
+            <option disabled value="">
+              {placeholder}
+            </option>
+          ) : null}
+          {options.map((option) => (
+            <option
+              disabled={option.disabled}
+              key={option.value}
+              value={option.value}
+            >
+              {option.label}
+            </option>
+          ))}
+        </select>
+        {message ? (
+          <p
+            className={cn('text-sm', error ? 'text-red-600' : 'text-slate-500')}
+            id={messageId}
+          >
+            {message}
+          </p>
+        ) : null}
       </div>
-    </div>
-  );
-}
+    )
+  },
+)
+
+Select.displayName = 'Select'
+
+/*
+Example:
+<Select label="Role" options={[{ label: 'Admin', value: 'admin' }]} />
+*/

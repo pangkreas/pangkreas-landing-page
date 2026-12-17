@@ -1,51 +1,132 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-}
+@theme {
+  /* Brand blues sampled from the Pangkreas logo (500 is the logo's main face). */
+  --color-brand-50: #f2f6fa;
+  --color-brand-100: #e3ecf3;
+  --color-brand-200: #c7d7e5;
+  --color-brand-300: #9fbbd2;
+  --color-brand-400: #6f95b6;
+  --color-brand-500: #4a7598;
+  --color-brand-600: #3b6e8b;
+  --color-brand-700: #325c75;
+  --color-brand-800: #274a60;
+  --color-brand-900: #1b3346;
 
-:root {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --spacing-unit: 1rem;
-  --color-text-base: #0f172a; /* Slate-900 */
-  --color-text-muted: #64748b; /* Slate-500 */
-}
+  /* Cool neutrals tuned to sit with the brand blues. */
+  --color-ink: #1b2a38;
+  --color-ink-soft: #3d4d5c;
+  --color-muted: #556574;
+  --color-subtle: #6b7a88;
+  --color-faint: #8c99a6;
+  --color-line: #e3e9ef;
+  --color-line-strong: #cbd5df;
+  --color-line-hover: #a9bacb;
+  --color-canvas: #f8fafc;
+  --color-surface: #f1f5f9;
+  --color-chip: #e8eef4;
+  --color-night: #13212d;
 
-html {
-  scroll-behavior: smooth;
-}
+  --font-sans:
+    'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-:focus-visible {
-  outline: 3px solid var(--color-sky-700);
-  outline-offset: 3px;
-}
-::selection {
-  background: #bae6fd;
-  color: #082f49;
-}
-.surface-grid {
-  background-image:
-    linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.reveal {
-  animation: reveal 0.65s ease-out both;
-}
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-timing-function: var(--ease-smooth);
+  --default-transition-duration: 250ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 0.6s var(--ease-smooth) both;
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-hero-zoom: hero-zoom 1.8s var(--ease-out-soft) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-line-hover);
+}
+
+/* Honour the OS "reduce motion" setting: keep fades instant, drop movement. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -53,67 +134,4 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-sans);
-  color: var(--color-text-base);
-  line-height: 1.5;
-  background-color: #ffffff;
-  min-width: 320px;
-  overflow-x: clip;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a,
-button,
-input,
-select,
-textarea {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-a {
-  touch-action: manipulation;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  a,
-  button {
-    transition-property:
-      color, background-color, border-color, box-shadow, transform;
-    transition-duration: 180ms;
-  }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 0;
-  margin-bottom: calc(var(--spacing-unit) * 1.25);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: var(--spacing-unit);
-}
-
-small {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
 }

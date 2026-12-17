@@ -1,25 +1,18 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import path from 'node:path'
 
-/**
- * Vite Configuration
- * Configures the build system to support React, HMR, and path aliases.
- */
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  root: import.meta.dirname,
   build: {
-    // Vite targets modern browsers, all of which support modulepreload. Avoid
-    // shipping the legacy runtime polyfill in the critical entry chunk.
-    modulePreload: { polyfill: false },
+    outDir: 'dist',
   },
   resolve: {
     alias: {
-      "@": "/src",
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
-  server: {
-    port: 3000,
-    open: true,
-  },
-});
+  plugins: [react(), tailwindcss()],
+})

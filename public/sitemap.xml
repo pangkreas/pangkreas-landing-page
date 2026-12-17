@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pangkreas.com/</loc></url>
-  <url><loc>https://pangkreas.com/solutions</loc></url>
-  <url><loc>https://pangkreas.com/creations</loc></url>
-  <url><loc>https://pangkreas.com/process</loc></url>
+  <url><loc>https://pangkreas.com/services</loc></url>
+  <url><loc>https://pangkreas.com/services/connectivity</loc></url>
+  <url><loc>https://pangkreas.com/services/device-center</loc></url>
+  <url><loc>https://pangkreas.com/services/digital-infrastructure</loc></url>
+  <url><loc>https://pangkreas.com/services/digital-media-agency</loc></url>
+  <url><loc>https://pangkreas.com/services/it-solutions</loc></url>
+  <url><loc>https://pangkreas.com/services/research-lab</loc></url>
   <url><loc>https://pangkreas.com/about</loc></url>
+  <url><loc>https://pangkreas.com/blog</loc></url>
   <url><loc>https://pangkreas.com/contact</loc></url>
-  <url><loc>https://pangkreas.com/privacy</loc></url>
 </urlset>

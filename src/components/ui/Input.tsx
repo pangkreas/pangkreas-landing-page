@@ -1,33 +1,61 @@
-import React from "react";
+import { forwardRef, useId, type InputHTMLAttributes } from 'react'
 
-// Added explicit className to satisfy destructuring requirements when extending HTML attributes.
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
-  className?: string;
+import { cn } from '@/lib/cn'
+
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string
+  error?: string
+  helperText?: string
 }
 
-/**
- * Standard UI Input component.
- * Features consistent borders, focus states, and optional label/error text.
- */
-export function Input({ label, error, className = "", ...props }: InputProps) {
-  const baseInputStyles =
-    "w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all";
-  const errorStyles = error
-    ? "border-red-500 focus:ring-red-500 focus:border-red-500"
-    : "";
+export const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ className, error, helperText, id, label, ...props }, ref) => {
+    const generatedId = useId()
+    const inputId = id ?? props.name ?? generatedId
+    const messageId = `${inputId}-message`
+    const message = error ?? helperText
 
-  return (
-    <div className="flex flex-col gap-1 w-full">
-      {label && (
-        <label className="text-sm font-medium text-gray-700">{label}</label>
-      )}
-      <input
-        className={`${baseInputStyles} ${errorStyles} ${className}`}
-        {...props}
-      />
-      {error && <span className="text-xs text-red-600 mt-1">{error}</span>}
-    </div>
-  );
-}
+    return (
+      <div className="grid w-full gap-1.5">
+        {label ? (
+          <label
+            className="text-sm font-medium text-slate-700 dark:text-slate-200"
+            htmlFor={inputId}
+          >
+            {label}
+          </label>
+        ) : null}
+        <input
+          ref={ref}
+          aria-describedby={message ? messageId : undefined}
+          aria-invalid={error ? true : undefined}
+          id={inputId}
+          className={cn(
+            'h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-colors',
+            'placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
+            'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-70',
+            'dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50',
+            error && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+            className,
+          )}
+          {...props}
+        />
+        {message ? (
+          <p
+            className={cn('text-sm', error ? 'text-red-600' : 'text-slate-500')}
+            id={messageId}
+          >
+            {message}
+          </p>
+        ) : null}
+      </div>
+    )
+  },
+)
+
+Input.displayName = 'Input'
+
+/*
+Example:
+<Input label="Email" type="email" placeholder="you@example.com" />
+*/
