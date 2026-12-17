@@ -278,6 +278,8 @@ export const en: TranslationSchema = {
         errorName: 'Please enter your name.',
         errorContact: 'Please enter your email or phone.',
         errorMessage: 'Please enter a brief note.',
+        errorContactFormat: 'Please enter a valid email address or phone number.',
+        errorTooLong: 'That is a bit long. Please keep your name under 100 characters and your message under 5,000.',
         successTitle: 'Message received',
         successMessage:
           'Thank you, {name}. Our team for {unit} will review your note and reply directly.',
@@ -325,5 +327,32 @@ export const en: TranslationSchema = {
       contactTitle: 'Contact',
       socialTitle: 'Network',
       copyright: 'Pangkreas. All rights reserved.',
+      privacy: 'Privacy Policy',
+      cookies: 'Cookie Policy',
+      cookiePreferences: 'Cookie preferences',
+    },
+    consent: {
+      bannerLabel: 'Cookie preferences',
+      bannerText:
+        'We use cookies and similar technologies to understand how visitors interact with our website and improve our services. You can choose whether to allow analytics cookies.',
+      acceptAll: 'Accept All',
+      rejectOptional: 'Reject Optional',
+      preferences: 'Preferences',
+      policyLink: 'Cookie Policy',
+      dialogTitle: 'Cookie preferences',
+      dialogIntro:
+        'Choose which optional technologies we may use. You can change this at any time from the link in the footer.',
+      necessaryTitle: 'Necessary',
+      necessaryDesc:
+        'Required for the website to work, such as remembering your language and these choices. Always on.',
+      analyticsTitle: 'Analytics',
+      analyticsDesc:
+        'Helps us understand how visitors use the website (pages viewed, how far pages are scrolled, which contact links are used) so we can improve it. No form contents or contact details are collected.',
+      marketingTitle: 'Marketing',
+      marketingDesc: 'We do not use any marketing or advertising technologies.',
+      alwaysOn: 'Always on',
+      notUsed: 'Not used',
+      save: 'Save preferences',
+      close: 'Close',
     },
 }

@@ -1,9 +1,9 @@
 import connectivityImage from '@/assets/images/connectivity.svg'
-import deviceCenterImage from '@/assets/images/device-center.jpg'
-import digitalInfrastructureImage from '@/assets/images/digital-infrastructure.jpg'
-import digitalMediaAgencyImage from '@/assets/images/digital-media-agency.jpg'
+import deviceCenterImage from '@/assets/images/device-center.webp'
+import digitalInfrastructureImage from '@/assets/images/digital-infrastructure.webp'
+import digitalMediaAgencyImage from '@/assets/images/digital-media-agency.webp'
 import itSolutionsImage from '@/assets/images/it-solutions.svg'
-import researchLabImage from '@/assets/images/research-lab.jpg'
+import researchLabImage from '@/assets/images/research-lab.webp'
 
 export const UNIT_ORDER = [
   'connectivity',

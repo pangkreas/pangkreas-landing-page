@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
+import { usePageMeta } from '@/hooks/usePageMeta'
 import { useDocumentLanguage } from '@/hooks/useTranslation'
+import { ConsentManager } from '@/features/consent'
 
 import { SiteFooter } from './site-footer'
 import { SiteHeader } from './site-header'
@@ -35,6 +37,7 @@ export function SiteLayout() {
   const { pathname } = useLocation()
 
   useDocumentLanguage()
+  usePageMeta()
   useScrollOnNavigate()
 
   return (
@@ -47,6 +50,7 @@ export function SiteLayout() {
         </div>
       </main>
       <SiteFooter />
+      <ConsentManager />
     </div>
   )
 }

@@ -60,6 +60,14 @@ jobs:
           file: ./Dockerfile
           push: true
           provenance: false
+          # Public site settings from the repository's Actions variables (not secrets).
+          build-args: |
+            VITE_CONTACT_EMAIL=${{ vars.VITE_CONTACT_EMAIL }}
+            VITE_CONTACT_API_URL=${{ vars.VITE_CONTACT_API_URL }}
+            VITE_UMAMI_WEBSITE_ID=${{ vars.VITE_UMAMI_WEBSITE_ID }}
+            VITE_UMAMI_SCRIPT_URL=${{ vars.VITE_UMAMI_SCRIPT_URL }}
+            VITE_UMAMI_DOMAINS=${{ vars.VITE_UMAMI_DOMAINS || 'pangkreas.com' }}
+            CSP_EXTRA_CONNECT_SRC=${{ vars.CSP_EXTRA_CONNECT_SRC }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/pangkreas-landing-page:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/pangkreas-landing-page:${{ github.sha }}
