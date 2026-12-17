@@ -43,10 +43,12 @@ npm run preview    # serve dist/ locally
 | `/about`             | About: intro, philosophy, ecosystem                                  |
 | `/blog`              | Blog (placeholder until posts exist)                                 |
 | `/contact?unit=<id>` | Contact form, preselecting a unit (or `general`)                     |
+| `/privacy`           | Privacy Policy (EN/ID, with `[TO CONFIRM: …]` placeholders to fill in) |
+| `/cookies`           | Cookie Policy (EN/ID)                                                |
 
-The header nav is Home · Services · About · Blog · Contact. Blog and Contact are code-split and load on first visit.
+The header nav is Home · Services · About · Blog · Contact. Blog, Contact and the legal pages are code-split and load on first visit. The footer links to the legal pages and reopens the cookie preferences.
 
-Unknown paths redirect to `/`. Home sections are linked as `/#what-we-do`, `/#it-solutions`, `/#philosophy`, `/#ecosystem`.
+Unknown paths get a real `404` from nginx (with a `noindex` page that sends the visitor home). Home sections are linked as `/#what-we-do`, `/#it-solutions`, `/#philosophy`, `/#ecosystem`.
 
 ## Project structure
 
@@ -94,7 +96,12 @@ Vite exposes every `VITE_` variable to the browser. Never put secrets in them.
 | `VITE_APP_DESCRIPTION` | Short description                                                                           |
 | `VITE_API_BASE_URL`    | Base URL for the shared Axios client                                                        |
 | `VITE_CONTACT_API_URL` | Full URL the contact form `POST`s to. If empty, the form opens the visitor's email app instead |
-| `VITE_CONTACT_EMAIL`   | Public contact address (default `contact@pangkreas.com`)                                     |
+| `VITE_CONTACT_EMAIL`   | Public contact address (default `contact@pangkreas.com`); also used in the Organization JSON-LD |
+| `VITE_UMAMI_WEBSITE_ID` | Umami website ID. Empty = analytics off                                                   |
+| `VITE_UMAMI_SCRIPT_URL` | Umami tracker URL, e.g. `https://cloud.umami.is/script.js` or `https://<umami-host>/script.js`. Empty = analytics off |
+| `VITE_UMAMI_DOMAINS`   | Hostnames to count, comma separated (default `pangkreas.com`)                                |
+
+In Docker and CI these are build arguments (see `Dockerfile`), filled from the repository's GitHub Actions **variables** of the same names. `CSP_EXTRA_CONNECT_SRC` (build argument only) adds origins to the Content-Security-Policy: set it to `https://gateway.umami.is` when using Umami Cloud, whose tracker sends events there.
 
 ### Contact API
 
@@ -113,9 +120,24 @@ When `VITE_CONTACT_API_URL` is set, the form sends:
 
 Any 2xx response counts as success. The backend is responsible for validation, rate limiting, spam protection and CORS.
 
+## SEO
+
+- `src/constants/seo.ts` holds the title, description and indexability of every public route.
+- At build time, the `prerenderRoutes` plugin in `vite.config.ts` writes `dist/<route>.html` for each route with its title, description, canonical URL, robots, Open Graph and Twitter tags (plus Organization JSON-LD on `/`), and generates `dist/sitemap.xml` from the indexable routes. `usePageMeta` keeps the head in step during client-side navigation.
+- When adding a page: add it to `ROUTES`, the router, and `PAGE_META`.
+- `/blog` is `noindex` and left out of the sitemap until it has posts.
+- `public/og-image.png` (1200×630) and `public/logo.png` are rendered from the brand mark; replace `og-image.png` with a designed one whenever available.
+
+## Analytics and cookie consent
+
+- `src/features/consent/` holds the consent store (localStorage key `pangkreas_consent`, versioned), the banner, the preferences dialog and the tracking hook. Categories: necessary (always on), analytics (off until allowed), marketing (not used, always off).
+- `src/lib/analytics.ts` injects the Umami script only after analytics consent and only when configured. Auto-tracking is off; the site sends page views itself plus `scroll_25/50/75/90` (once per page view), `service_view`, `contact_cta_clicked`, `contact_form_started`, `contact_form_submitted`. Event data is limited to paths and fixed labels, never form contents.
+- Withdrawing consent stops all further sends and sets Umami's `umami.disabled` flag. `toGoogleConsentMode()` maps the choices to Google Consent Mode v2 if Google tags are ever added.
+- Bump `CONSENT_VERSION` in `consent-store.ts` when categories or purposes change, so visitors are asked again, and update `/cookies`.
+
 ## Deployment
 
-`Dockerfile` builds the site and serves `dist/` with nginx on port 3000 (`nginx.conf` provides the SPA fallback, asset caching, security headers, and 301 redirects from the previous site's routes). Pushing to `main` runs lint and build, then publishes `ghcr.io/pangkreas/pangkreas-landing-page`.
+`Dockerfile` builds the site and serves `dist/` with nginx on port 3000. `nginx.conf` serves the prerendered pages at clean URLs, returns real 404s, caches hashed assets for a year, and 301-redirects trailing slashes and the previous site's routes. `docker/security-headers.conf` sets the security headers (CSP, HSTS, nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy); the Dockerfile adds the analytics and contact API origins to the CSP. Pushing to `main` runs lint and build, then publishes `ghcr.io/pangkreas/pangkreas-landing-page`.
 
 ```bash
 docker build -t pangkreas-landing-page .

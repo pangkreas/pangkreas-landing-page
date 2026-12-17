@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 
 import { BrandMark, Reveal } from '@/components/common'
 import { APP_NAME, COMPANY_LOCATION, CONTACT_EMAIL, SOCIAL_LINKS } from '@/constants/app'
-import { contactRoute, serviceRoute } from '@/constants/routes'
+import { contactRoute, ROUTES, serviceRoute } from '@/constants/routes'
 import { UNIT_ORDER } from '@/constants/units'
+import { useConsentStore } from '@/features/consent'
 import { useTranslation } from '@/hooks/useTranslation'
 import { cn } from '@/lib/cn'
 import { LANGUAGES } from '@/locales'
@@ -14,6 +15,7 @@ const LANGUAGE_LABELS = { id: 'Bahasa Indonesia', en: 'English' } as const
 export function SiteFooter() {
   const { language, setLanguage, t } = useTranslation()
   const f = t.footer
+  const openCookiePreferences = useConsentStore((state) => state.openPreferences)
 
   return (
     <footer className="border-t border-line bg-surface py-16 text-muted md:py-20">
@@ -120,10 +122,27 @@ export function SiteFooter() {
           </div>
         </Reveal>
 
-        <div className="pt-8 text-xs text-faint">
+        <div className="flex flex-col gap-3 pt-8 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {f.copyright}
           </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link to={ROUTES.privacy} className="transition-colors hover:text-ink">
+              {f.privacy}
+            </Link>
+            <span>·</span>
+            <Link to={ROUTES.cookies} className="transition-colors hover:text-ink">
+              {f.cookies}
+            </Link>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="cursor-pointer transition-colors hover:text-ink"
+            >
+              {f.cookiePreferences}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

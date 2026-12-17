@@ -278,6 +278,8 @@ export const id: TranslationSchema = {
         errorName: 'Mohon masukkan nama Anda.',
         errorContact: 'Mohon masukkan email atau nomor telepon.',
         errorMessage: 'Mohon tulis pesan Anda.',
+        errorContactFormat: 'Mohon masukkan alamat email atau nomor telepon yang valid.',
+        errorTooLong: 'Teks terlalu panjang. Nama maksimal 100 karakter dan pesan maksimal 5.000 karakter.',
         successTitle: 'Pesan diterima',
         successMessage:
           'Terima kasih, {name}. Tim kami untuk {unit} akan segera meninjau dan menghubungi Anda.',
@@ -325,5 +327,32 @@ export const id: TranslationSchema = {
       contactTitle: 'Kontak',
       socialTitle: 'Jejaring',
       copyright: 'Pangkreas. Hak cipta dilindungi.',
+      privacy: 'Kebijakan Privasi',
+      cookies: 'Kebijakan Cookie',
+      cookiePreferences: 'Preferensi cookie',
+    },
+    consent: {
+      bannerLabel: 'Preferensi cookie',
+      bannerText:
+        'Kami menggunakan cookie dan teknologi serupa untuk memahami cara pengunjung berinteraksi dengan situs kami dan meningkatkan layanan kami. Anda dapat memilih apakah mengizinkan cookie analitik.',
+      acceptAll: 'Terima Semua',
+      rejectOptional: 'Tolak Opsional',
+      preferences: 'Preferensi',
+      policyLink: 'Kebijakan Cookie',
+      dialogTitle: 'Preferensi cookie',
+      dialogIntro:
+        'Pilih teknologi opsional yang boleh kami gunakan. Anda dapat mengubahnya kapan saja melalui tautan di bagian bawah situs.',
+      necessaryTitle: 'Wajib',
+      necessaryDesc:
+        'Diperlukan agar situs berfungsi, misalnya untuk mengingat bahasa dan pilihan ini. Selalu aktif.',
+      analyticsTitle: 'Analitik',
+      analyticsDesc:
+        'Membantu kami memahami cara pengunjung menggunakan situs (halaman yang dilihat, seberapa jauh halaman digulir, tautan kontak yang dipakai) agar kami dapat memperbaikinya. Isi formulir dan data kontak tidak dikumpulkan.',
+      marketingTitle: 'Pemasaran',
+      marketingDesc: 'Kami tidak menggunakan teknologi pemasaran atau iklan apa pun.',
+      alwaysOn: 'Selalu aktif',
+      notUsed: 'Tidak digunakan',
+      save: 'Simpan preferensi',
+      close: 'Tutup',
     },
 }

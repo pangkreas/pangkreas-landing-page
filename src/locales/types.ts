@@ -102,6 +102,8 @@ export interface TranslationSchema {
       errorName: string;
       errorContact: string;
       errorMessage: string;
+      errorContactFormat: string;
+      errorTooLong: string;
       successTitle: string;
       successMessage: string;
       successMessageEmail: string;
@@ -144,5 +146,28 @@ export interface TranslationSchema {
     contactTitle: string;
     socialTitle: string;
     copyright: string;
+    privacy: string;
+    cookies: string;
+    cookiePreferences: string;
+  };
+  consent: {
+    bannerLabel: string;
+    bannerText: string;
+    acceptAll: string;
+    rejectOptional: string;
+    preferences: string;
+    policyLink: string;
+    dialogTitle: string;
+    dialogIntro: string;
+    necessaryTitle: string;
+    necessaryDesc: string;
+    analyticsTitle: string;
+    analyticsDesc: string;
+    marketingTitle: string;
+    marketingDesc: string;
+    alwaysOn: string;
+    notUsed: string;
+    save: string;
+    close: string;
   };
 }

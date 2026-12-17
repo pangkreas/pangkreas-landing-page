@@ -23,6 +23,14 @@ const router = createBrowserRouter([
         path: ROUTES.contact,
         lazy: () => import('@/features/contact').then((m) => ({ Component: m.ContactPage })),
       },
+      {
+        path: ROUTES.privacy,
+        lazy: () => import('@/features/legal').then((m) => ({ Component: m.PrivacyPage })),
+      },
+      {
+        path: ROUTES.cookies,
+        lazy: () => import('@/features/legal').then((m) => ({ Component: m.CookiesPage })),
+      },
       { path: '*', element: <Navigate to={ROUTES.home} replace /> },
     ],
   },

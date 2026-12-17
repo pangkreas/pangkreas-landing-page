@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 @theme {
   /* Brand blues sampled from the Pangkreas logo (500 is the logo's main face). */

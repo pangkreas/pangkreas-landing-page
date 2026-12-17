@@ -1,11 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Check } from 'lucide-react'
 
 import { parseContactUnit, UNIT_ORDER, type ContactUnit } from '@/constants/units'
 import { useTranslation } from '@/hooks/useTranslation'
+import { trackEvent } from '@/lib/analytics'
 
 import { useSubmitContact } from '../hooks/use-submit-contact'
-import { validateContactForm, type ContactFormError } from '../schemas/contact-schema'
+import { CONTACT_LIMITS, validateContactForm, type ContactFormError } from '../schemas/contact-schema'
 import type { ContactFormValues } from '../types'
 
 const fieldClass =
@@ -29,6 +30,16 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
     message: '',
   })
   const [validationError, setValidationError] = useState<ContactFormError | null>(null)
+  // Hidden from people; bots that fill every field give themselves away.
+  const [honeypot, setHoneypot] = useState('')
+  const started = useRef(false)
+
+  // Analytics gets only the fact that the form was used and the chosen unit, never what was typed.
+  const handleFirstInput = () => {
+    if (started.current) return
+    started.current = true
+    trackEvent('contact_form_started', { unit: values.unit })
+  }
 
   const unitLabel = (unit: ContactUnit) =>
     unit === 'general' ? c.form.generalOption : t.whatWeDo.units[unit].name
@@ -43,15 +54,30 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
     setValidationError(error)
     if (error) return
 
-    submitContact.mutate({
-      payload: { ...values, locale: language, source: 'website-contact' },
-      unitLabel: unitLabel(values.unit),
-    })
+    if (honeypot) return
+
+    const trimmed = {
+      ...values,
+      name: values.name.trim(),
+      emailOrPhone: values.emailOrPhone.trim(),
+      message: values.message.trim(),
+    }
+    submitContact.mutate(
+      {
+        payload: { ...trimmed, locale: language, source: 'website-contact' },
+        unitLabel: unitLabel(values.unit),
+      },
+      {
+        onSuccess: (delivery) =>
+          trackEvent('contact_form_submitted', { unit: values.unit, delivery }),
+      },
+    )
   }
 
   const handleReset = () => {
     setValues({ name: '', emailOrPhone: '', unit: 'general', message: '' })
     setValidationError(null)
+    started.current = false
     submitContact.reset()
   }
 
@@ -86,7 +112,7 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
       : null
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} onInput={handleFirstInput} className="space-y-5" noValidate>
       {errorMessage ? (
         <div
           role="alert"
@@ -95,6 +121,19 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
           {errorMessage}
         </div>
       ) : null}
+
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
@@ -106,6 +145,7 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
             id="name"
             name="name"
             autoComplete="name"
+            maxLength={CONTACT_LIMITS.name}
             value={values.name}
             onChange={(event) => updateField('name', event.target.value)}
             placeholder={c.form.namePlaceholder}
@@ -123,10 +163,11 @@ export function ContactForm({ initialUnit }: ContactFormProps) {
             id="emailOrPhone"
             name="emailOrPhone"
             autoComplete="email"
+            maxLength={CONTACT_LIMITS.emailOrPhone}
             value={values.emailOrPhone}
             onChange={(event) => updateField('emailOrPhone', event.target.value)}
             placeholder={c.form.emailPhonePlaceholder}
-            aria-invalid={validationError === 'errorContact' || undefined}
+            aria-invalid={validationError === 'errorContact' || validationError === 'errorContactFormat' || undefined}
             className={fieldClass}
           />
         </div>

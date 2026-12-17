@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown } from 'lucide-react'
 
-import heroImage from '@/assets/images/hero-workspace.jpg'
+import heroImage from '@/assets/images/hero-workspace.webp'
 import { contactRoute, SECTION_IDS, sectionRoute } from '@/constants/routes'
 import { useTranslation } from '@/hooks/useTranslation'
 

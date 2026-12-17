@@ -7,6 +7,8 @@ export const ROUTES = {
   about: '/about',
   blog: '/blog',
   contact: '/contact',
+  privacy: '/privacy',
+  cookies: '/cookies',
 } as const
 
 export const SECTION_IDS = {
