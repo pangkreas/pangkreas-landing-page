@@ -33,7 +33,6 @@ export interface TranslationSchema {
     kicker: string;
     title: string;
     subtitle: string;
-    allCategories: string;
     exploreUnit: string;
     units: Record<UnitId, UnitTranslation>;
   };

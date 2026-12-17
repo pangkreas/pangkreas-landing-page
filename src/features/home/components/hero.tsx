@@ -10,10 +10,12 @@ export function Hero() {
   const { t } = useTranslation()
   const [imgError, setImgError] = useState(false)
 
+  // The card fills the first screen: viewport height minus the 4rem header and
+  // this section's vertical padding, never shorter than its content needs.
   return (
-    <section className="pt-6 pb-16 md:pt-8 md:pb-24">
+    <section className="py-4 sm:py-6">
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-        <div className="relative flex min-h-[460px] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-brand-900 p-7 sm:min-h-[540px] sm:p-10 md:min-h-[600px] md:p-14">
+        <div className="relative flex min-h-[max(520px,calc(100svh-6rem))] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-brand-900 p-7 sm:min-h-[max(560px,calc(100svh-7rem))] sm:p-10 md:p-14">
           {!imgError ? (
             <img
               src={heroImage}

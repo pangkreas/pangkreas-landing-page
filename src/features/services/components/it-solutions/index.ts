@@ -1,0 +1,5 @@
+export { ITSolutionsConsultative } from './it-solutions-consultative'
+export { ITSolutionsIntro } from './it-solutions-intro'
+export { ITSolutionsMethodology } from './it-solutions-methodology'
+export { ITSolutionsMindset } from './it-solutions-mindset'
+export { ITSolutionsScenarios } from './it-solutions-scenarios'

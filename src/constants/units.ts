@@ -1,6 +1,8 @@
+import connectivityImage from '@/assets/images/connectivity.svg'
 import deviceCenterImage from '@/assets/images/device-center.jpg'
 import digitalInfrastructureImage from '@/assets/images/digital-infrastructure.jpg'
 import digitalMediaAgencyImage from '@/assets/images/digital-media-agency.jpg'
+import itSolutionsImage from '@/assets/images/it-solutions.svg'
 import researchLabImage from '@/assets/images/research-lab.jpg'
 
 export const UNIT_ORDER = [
@@ -31,6 +33,10 @@ export function parseContactUnit(value: string | null | undefined): ContactUnit 
 }
 
 export const UNIT_IMAGES: Partial<Record<UnitId, { src: string; alt: string }>> = {
+  connectivity: {
+    src: connectivityImage,
+    alt: 'Illustration of a smartphone showing signal, data usage and top-up packages, linked to a cell tower',
+  },
   'device-center': {
     src: deviceCenterImage,
     alt: 'Electronics technician workbench with disassembled laptop and precision tools',
@@ -42,6 +48,10 @@ export const UNIT_IMAGES: Partial<Record<UnitId, { src: string; alt: string }>> 
   'digital-media-agency': {
     src: digitalMediaAgencyImage,
     alt: 'Digital media studio desk with cinema camera, color-accurate monitor, and acoustic panels',
+  },
+  'it-solutions': {
+    src: itSolutionsImage,
+    alt: 'Illustration of an application dashboard connected to separate business systems through an integration hub',
   },
   'research-lab': {
     src: researchLabImage,

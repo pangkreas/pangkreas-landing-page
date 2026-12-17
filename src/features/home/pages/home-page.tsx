@@ -9,7 +9,7 @@ export function HomePage() {
     <>
       <Hero />
       <BusinessUnits />
-      <ITSolutionsConsultative showUnitPageLink />
+      <ITSolutionsConsultative />
       <Philosophy />
       <Ecosystem />
       <ClosingCta />
