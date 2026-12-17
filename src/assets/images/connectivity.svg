@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Smartphone with signal waves, data usage and top-up cards, connected to a cell tower</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6fa"/>
+      <stop offset="1" stop-color="#dbe6f0"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1b3346" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1b3346" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- Background network mesh -->
+  <g stroke="#c7d7e5" stroke-width="2" fill="none">
+    <path d="M60 470 L170 390 L120 260 L230 170 L360 110"/>
+    <path d="M170 390 L300 470 L440 520"/>
+    <path d="M560 90 L680 160 L740 290 L690 430 L600 520"/>
+    <path d="M680 160 L560 250"/>
+  </g>
+  <g fill="#9fbbd2">
+    <circle cx="60" cy="470" r="6"/><circle cx="120" cy="260" r="6"/><circle cx="230" cy="170" r="5"/>
+    <circle cx="360" cy="110" r="5"/><circle cx="300" cy="470" r="5"/><circle cx="440" cy="520" r="6"/>
+    <circle cx="560" cy="90" r="5"/><circle cx="740" cy="290" r="6"/><circle cx="690" cy="430" r="5"/>
+    <circle cx="600" cy="520" r="5"/><circle cx="560" cy="250" r="5"/>
+  </g>
+
+  <!-- Cell tower -->
+  <g transform="translate(150 230)">
+    <g stroke="#3b6e8b" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M0 170 L30 20 L60 170"/>
+      <path d="M12 110 L48 110 M7 140 L53 140 M18 75 L42 75"/>
+    </g>
+    <circle cx="30" cy="16" r="10" fill="#325c75"/>
+    <g stroke="#6f95b6" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M8 -6 a32 32 0 0 1 44 0"/>
+      <path d="M-6 -20 a52 52 0 0 1 72 0" opacity="0.7"/>
+      <path d="M-20 -34 a72 72 0 0 1 100 0" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- Signal arcs travelling to the phone -->
+  <g stroke="#4a7598" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="2 14">
+    <path d="M215 250 C 270 210, 320 200, 345 205"/>
+  </g>
+
+  <!-- Smartphone -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="95" width="230" height="430" rx="34" fill="#1b3346"/>
+  </g>
+  <rect x="342" y="107" width="206" height="406" rx="24" fill="url(#screen)"/>
+  <rect x="410" y="117" width="70" height="12" rx="6" fill="#1b3346"/>
+
+  <!-- Status bar: signal bars + 4G pill + battery -->
+  <g fill="#325c75">
+    <rect x="362" y="152" width="6" height="8" rx="1.5"/>
+    <rect x="371" y="148" width="6" height="12" rx="1.5"/>
+    <rect x="380" y="144" width="6" height="16" rx="1.5"/>
+    <rect x="389" y="140" width="6" height="20" rx="1.5"/>
+  </g>
+  <rect x="402" y="141" width="34" height="19" rx="9.5" fill="#4a7598"/>
+  <g fill="#ffffff"><rect x="410" y="148" width="7" height="5" rx="1"/><rect x="420" y="146" width="9" height="9" rx="2"/></g>
+  <rect x="500" y="144" width="32" height="15" rx="4" fill="none" stroke="#325c75" stroke-width="2.5"/>
+  <rect x="503" y="147" width="21" height="9" rx="2" fill="#4a7598"/>
+
+  <!-- Data usage ring -->
+  <circle cx="445" cy="255" r="62" fill="none" stroke="#e3ecf3" stroke-width="16"/>
+  <circle cx="445" cy="255" r="62" fill="none" stroke="#4a7598" stroke-width="16" stroke-linecap="round"
+          stroke-dasharray="270 390" transform="rotate(-90 445 255)"/>
+  <rect x="418" y="240" width="54" height="14" rx="7" fill="#1b3346"/>
+  <rect x="426" y="262" width="38" height="9" rx="4.5" fill="#9fbbd2"/>
+
+  <!-- Top-up package cards -->
+  <g>
+    <rect x="362" y="345" width="166" height="54" rx="12" fill="#ffffff" stroke="#e3e9ef" stroke-width="2"/>
+    <rect x="376" y="359" width="26" height="26" rx="8" fill="#e3ecf3"/>
+    <path d="M384 377 l5 -10 l5 10" stroke="#4a7598" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="412" y="362" width="70" height="9" rx="4.5" fill="#3d4d5c"/>
+    <rect x="412" y="377" width="44" height="7" rx="3.5" fill="#c7d7e5"/>
+    <rect x="492" y="363" width="24" height="18" rx="9" fill="#4a7598"/>
+  </g>
+  <g>
+    <rect x="362" y="409" width="166" height="54" rx="12" fill="#ffffff" stroke="#e3e9ef" stroke-width="2"/>
+    <rect x="376" y="423" width="26" height="26" rx="8" fill="#e3ecf3"/>
+    <rect x="383" y="430" width="12" height="12" rx="2" fill="none" stroke="#4a7598" stroke-width="3"/>
+    <rect x="412" y="426" width="58" height="9" rx="4.5" fill="#3d4d5c"/>
+    <rect x="412" y="441" width="36" height="7" rx="3.5" fill="#c7d7e5"/>
+    <rect x="492" y="427" width="24" height="18" rx="9" fill="#c7d7e5"/>
+  </g>
+  <rect x="362" y="475" width="166" height="22" rx="11" fill="#325c75"/>
+  <rect x="418" y="483" width="54" height="7" rx="3.5" fill="#ffffff" opacity="0.85"/>
+
+  <!-- SIM card -->
+  <g transform="translate(600 330) rotate(12)" filter="url(#soft)">
+    <path d="M0 0 h70 l24 24 v96 a8 8 0 0 1 -8 8 h-78 a8 8 0 0 1 -8 -8 v-112 a8 8 0 0 1 8 -8z" fill="#ffffff"/>
+    <rect x="18" y="44" width="58" height="50" rx="8" fill="#c7d7e5"/>
+    <g stroke="#ffffff" stroke-width="3"><path d="M18 61 h58 M18 77 h58 M47 44 v50"/></g>
+  </g>
+
+  <!-- Wi-Fi badge -->
+  <g transform="translate(610 175)" filter="url(#soft)">
+    <circle r="46" fill="#ffffff"/>
+    <g stroke="#4a7598" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M-24 -4 a34 34 0 0 1 48 0"/>
+      <path d="M-13 8 a18 18 0 0 1 26 0"/>
+    </g>
+    <circle cy="20" r="5" fill="#4a7598"/>
+  </g>
+</svg>

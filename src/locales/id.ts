@@ -22,7 +22,6 @@ export const id: TranslationSchema = {
       kicker: 'Kapabilitas',
       title: 'Apa yang kami lakukan',
       subtitle: 'Enam unit bisnis yang terhubung untuk kebutuhan praktis.',
-      allCategories: 'Semua',
       exploreUnit: 'Buka halaman',
       units: {
         connectivity: {

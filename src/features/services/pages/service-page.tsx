@@ -8,8 +8,6 @@ import { isUnitId, UNIT_IMAGES, UNIT_ORDER, type UnitId } from '@/constants/unit
 import { useTranslation } from '@/hooks/useTranslation'
 import { cn } from '@/lib/cn'
 
-import { ITSolutionsConsultative } from '../components/it-solutions-consultative'
-
 export function ServicePage() {
   const { unitId } = useParams()
 
@@ -124,8 +122,6 @@ function ServiceDetail({ unitId }: { unitId: UnitId }) {
           </div>
         </div>
       </section>
-
-      {unitId === 'it-solutions' ? <ITSolutionsConsultative /> : null}
 
       <section className="border-t border-line bg-canvas py-16 md:py-20">
         <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">

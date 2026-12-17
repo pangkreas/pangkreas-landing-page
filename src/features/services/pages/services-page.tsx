@@ -2,7 +2,7 @@ import { PageIntro } from '@/components/common'
 import { useTranslation } from '@/hooks/useTranslation'
 
 import { BusinessUnits } from '../components/business-units'
-import { ITSolutionsConsultative } from '../components/it-solutions-consultative'
+import { ITSolutionsConsultative } from '../components/it-solutions'
 
 export function ServicesPage() {
   const { t } = useTranslation()
@@ -11,7 +11,7 @@ export function ServicesPage() {
     <>
       <PageIntro kicker={t.servicesPage.kicker} title={t.servicesPage.title} intro={t.servicesPage.intro} />
       <BusinessUnits />
-      <ITSolutionsConsultative showUnitPageLink />
+      <ITSolutionsConsultative />
     </>
   )
 }

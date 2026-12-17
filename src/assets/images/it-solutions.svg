@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Application dashboard connected to separate business systems through an integration hub, with a code panel</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6fa"/>
+      <stop offset="1" stop-color="#dbe6f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1b3346" flood-opacity="0.16"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1b3346" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- Dot grid -->
+  <g fill="#c7d7e5">
+    <circle cx="60" cy="60" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="140" cy="60" r="3"/>
+    <circle cx="60" cy="100" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="140" cy="100" r="3"/>
+    <circle cx="660" cy="500" r="3"/><circle cx="700" cy="500" r="3"/><circle cx="740" cy="500" r="3"/>
+    <circle cx="660" cy="540" r="3"/><circle cx="700" cy="540" r="3"/><circle cx="740" cy="540" r="3"/>
+  </g>
+
+  <!-- Main app window -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="90" width="460" height="320" rx="18" fill="#ffffff"/>
+  </g>
+  <rect x="150" y="90" width="460" height="40" rx="18" fill="#f1f5f9"/>
+  <rect x="150" y="112" width="460" height="18" fill="#f1f5f9"/>
+  <g><circle cx="174" cy="110" r="6" fill="#cbd5df"/><circle cx="194" cy="110" r="6" fill="#cbd5df"/><circle cx="214" cy="110" r="6" fill="#cbd5df"/></g>
+  <rect x="250" y="102" width="180" height="16" rx="8" fill="#ffffff"/>
+
+  <!-- Sidebar -->
+  <rect x="150" y="130" width="96" height="280" fill="#f8fafc"/>
+  <path d="M150 392 v0 a18 18 0 0 0 18 18 h78 v-18z" fill="#f8fafc"/>
+  <rect x="166" y="150" width="64" height="12" rx="6" fill="#4a7598"/>
+  <g fill="#cbd5df">
+    <rect x="166" y="178" width="52" height="10" rx="5"/>
+    <rect x="166" y="200" width="58" height="10" rx="5"/>
+    <rect x="166" y="222" width="46" height="10" rx="5"/>
+    <rect x="166" y="244" width="54" height="10" rx="5"/>
+  </g>
+
+  <!-- KPI tiles -->
+  <g>
+    <rect x="266" y="150" width="100" height="62" rx="10" fill="#f2f6fa"/>
+    <rect x="278" y="162" width="44" height="8" rx="4" fill="#9fbbd2"/>
+    <rect x="278" y="180" width="64" height="16" rx="5" fill="#1b3346"/>
+    <rect x="378" y="150" width="100" height="62" rx="10" fill="#f2f6fa"/>
+    <rect x="390" y="162" width="52" height="8" rx="4" fill="#9fbbd2"/>
+    <rect x="390" y="180" width="50" height="16" rx="5" fill="#1b3346"/>
+    <rect x="490" y="150" width="100" height="62" rx="10" fill="#e3ecf3"/>
+    <rect x="502" y="162" width="40" height="8" rx="4" fill="#6f95b6"/>
+    <rect x="502" y="180" width="58" height="16" rx="5" fill="#325c75"/>
+  </g>
+
+  <!-- Bar chart -->
+  <rect x="266" y="226" width="324" height="164" rx="12" fill="#ffffff" stroke="#e3e9ef" stroke-width="2"/>
+  <g stroke="#e3e9ef" stroke-width="2"><path d="M286 270 h284 M286 310 h284 M286 350 h284"/></g>
+  <g fill="#9fbbd2">
+    <rect x="296" y="320" width="22" height="50" rx="5"/>
+    <rect x="336" y="296" width="22" height="74" rx="5"/>
+    <rect x="376" y="310" width="22" height="60" rx="5"/>
+    <rect x="416" y="276" width="22" height="94" rx="5"/>
+    <rect x="456" y="290" width="22" height="80" rx="5"/>
+  </g>
+  <rect x="496" y="252" width="22" height="118" rx="5" fill="#4a7598"/>
+  <rect x="536" y="268" width="22" height="102" rx="5" fill="#325c75"/>
+  <path d="M307 312 L347 288 L387 300 L427 266 L467 280 L507 244 L547 258" stroke="#1b3346" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Integration hub -->
+  <g stroke="#6f95b6" stroke-width="3" fill="none" stroke-dasharray="6 7" stroke-linecap="round">
+    <path d="M100 470 C 180 470, 220 470, 300 480"/>
+    <path d="M380 540 L 380 505"/>
+    <path d="M660 300 C 640 380, 520 440, 460 478"/>
+    <path d="M380 410 L 380 455"/>
+  </g>
+  <g filter="url(#soft)">
+    <circle cx="380" cy="480" r="34" fill="#325c75"/>
+  </g>
+  <!-- gear -->
+  <g transform="translate(380 480)" fill="#ffffff">
+    <circle r="11"/>
+    <g>
+      <rect x="-4" y="-21" width="8" height="10" rx="2"/>
+      <rect x="-4" y="11" width="8" height="10" rx="2"/>
+      <rect x="-21" y="-4" width="10" height="8" rx="2"/>
+      <rect x="11" y="-4" width="10" height="8" rx="2"/>
+      <rect x="-4" y="-21" width="8" height="10" rx="2" transform="rotate(45)"/>
+      <rect x="-4" y="11" width="8" height="10" rx="2" transform="rotate(45)"/>
+      <rect x="-21" y="-4" width="10" height="8" rx="2" transform="rotate(45)"/>
+      <rect x="11" y="-4" width="10" height="8" rx="2" transform="rotate(45)"/>
+    </g>
+    <circle r="5" fill="#325c75"/>
+  </g>
+
+  <!-- Connected system: database -->
+  <g transform="translate(62 430)" filter="url(#soft)">
+    <rect width="76" height="80" rx="14" fill="#ffffff"/>
+    <g fill="none" stroke="#4a7598" stroke-width="3.5">
+      <ellipse cx="38" cy="26" rx="18" ry="7"/>
+      <path d="M20 26 v28 a18 7 0 0 0 36 0 v-28"/>
+      <path d="M20 40 a18 7 0 0 0 36 0"/>
+    </g>
+  </g>
+
+  <!-- Connected system: documents / spreadsheet -->
+  <g transform="translate(342 538)" filter="url(#soft)">
+    <rect width="76" height="52" rx="12" fill="#ffffff"/>
+    <g fill="#c7d7e5"><rect x="14" y="13" width="48" height="6" rx="3"/><rect x="14" y="24" width="36" height="6" rx="3"/><rect x="14" y="35" width="42" height="6" rx="3"/></g>
+  </g>
+
+  <!-- Code panel -->
+  <g transform="translate(560 220)" filter="url(#shadow)">
+    <rect width="190" height="150" rx="14" fill="#1b3346"/>
+  </g>
+  <g transform="translate(560 220)">
+    <g><circle cx="18" cy="18" r="4.5" fill="#3d4d5c"/><circle cx="32" cy="18" r="4.5" fill="#3d4d5c"/><circle cx="46" cy="18" r="4.5" fill="#3d4d5c"/></g>
+    <rect x="18" y="38" width="40" height="7" rx="3.5" fill="#6f95b6"/>
+    <rect x="64" y="38" width="66" height="7" rx="3.5" fill="#c7d7e5" opacity="0.6"/>
+    <rect x="32" y="56" width="54" height="7" rx="3.5" fill="#9fbbd2"/>
+    <rect x="92" y="56" width="48" height="7" rx="3.5" fill="#4a7598"/>
+    <rect x="32" y="74" width="84" height="7" rx="3.5" fill="#c7d7e5" opacity="0.6"/>
+    <rect x="46" y="92" width="62" height="7" rx="3.5" fill="#6f95b6"/>
+    <rect x="114" y="92" width="38" height="7" rx="3.5" fill="#9fbbd2"/>
+    <rect x="32" y="110" width="40" height="7" rx="3.5" fill="#c7d7e5" opacity="0.6"/>
+    <rect x="18" y="128" width="24" height="7" rx="3.5" fill="#6f95b6"/>
+  </g>
+
+  <!-- Check badge -->
+  <g transform="translate(640 140)" filter="url(#soft)">
+    <circle r="34" fill="#ffffff"/>
+    <circle r="22" fill="#4a7598"/>
+    <path d="M-10 0 l7 7 l13 -14" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

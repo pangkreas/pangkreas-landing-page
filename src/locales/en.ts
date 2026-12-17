@@ -22,7 +22,6 @@ export const en: TranslationSchema = {
       kicker: 'Capabilities',
       title: 'What we do',
       subtitle: 'Six focused operations built around practical needs.',
-      allCategories: 'All',
       exploreUnit: 'Open page',
       units: {
         connectivity: {
